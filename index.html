@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+
+            <h1>
+                <i class="fa-solid fa-cloud-sun"></i>
+                Weather Dashboard
+            </h1>
+
+            <div class="date-time">
+                <span id="date"></span>
+                <span id="time"></span>
+            </div>
+
+        </header>
+
+        <!-- Search -->
+
+        <section class="search-box">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search city..."
+                autocomplete="off">
+
+            <button id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+        </section>
+
+        <!-- Loading -->
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+            <p>Fetching Weather...</p>
+        </div>
+
+        <!-- Error -->
+
+        <div id="errorBox" class="error hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p id="errorMessage"></p>
+        </div>
+
+        <!-- Weather Card -->
+
+        <section class="weather-card hidden" id="weatherCard">
+
+            <div class="top">
+
+                <div>
+
+                    <h2 id="cityName">New Delhi</h2>
+
+                    <p id="country">India</p>
+
+                    <p id="weatherDescription">
+                        Clear Sky
+                    </p>
+
+                </div>
+
+                <img
+                    id="weatherIcon"
+                    src=""
+                    alt="Weather Icon">
+
+            </div>
+
+            <div class="temperature">
+
+                <h1>
+                    <span id="temperature">
+                        27
+                    </span>°
+                </h1>
+
+                <p>
+                    Feels Like
+                    <span id="feelsLike">
+                        29
+                    </span>°
+                </p>
+
+            </div>
+
+            <!-- Weather Grid -->
+
+            <div class="weather-grid">
+
+                <div class="card">
+                    <i class="fa-solid fa-droplet"></i>
+                    <h3>Humidity</h3>
+                    <p id="humidity">70%</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-wind"></i>
+                    <h3>Wind</h3>
+                    <p id="wind">12 km/h</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>Pressure</h3>
+                    <p id="pressure">1012 hPa</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-eye"></i>
+                    <h3>Visibility</h3>
+                    <p id="visibility">10 km</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-sun"></i>
+                    <h3>Sunrise</h3>
+                    <p id="sunrise">6:00 AM</p>
+                </div>
+
+                <div class="card">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Sunset</h3>
+                    <p id="sunset">7:15 PM</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent Searches -->
+
+        <section class="recent">
+
+            <h3>Recent Searches</h3>
+
+            <div id="recentCities">
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

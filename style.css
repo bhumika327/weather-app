@@ -1,0 +1,442 @@
+/* ===============================
+   GOOGLE FONT & RESET
+================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    color:white;
+    background:linear-gradient(-45deg,#0f172a,#1e293b,#0f766e,#2563eb);
+    background-size:400% 400%;
+    animation:bgAnimation 15s ease infinite;
+}
+
+/* ===============================
+    Animated Background
+================================== */
+
+@keyframes bgAnimation{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.background{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+backdrop-filter:blur(20px);
+}
+
+/* ===============================
+Container
+================================== */
+
+.container{
+
+width:90%;
+max-width:1100px;
+margin:40px auto;
+
+}
+
+/* ===============================
+Header
+================================== */
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+flex-wrap:wrap;
+
+}
+
+header h1{
+
+font-size:2.3rem;
+font-weight:700;
+
+}
+
+header h1 i{
+
+color:#FFD54F;
+margin-right:10px;
+
+}
+
+.date-time{
+
+display:flex;
+flex-direction:column;
+align-items:flex-end;
+font-size:.95rem;
+color:#d6d6d6;
+
+}
+
+/* ===============================
+Search
+================================== */
+
+.search-box{
+
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:35px;
+gap:15px;
+
+}
+
+.search-box input{
+
+width:75%;
+padding:18px;
+border:none;
+outline:none;
+border-radius:18px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+color:white;
+font-size:17px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+.search-box input::placeholder{
+
+color:#ddd;
+
+}
+
+.search-box button{
+
+width:65px;
+height:65px;
+border:none;
+border-radius:18px;
+cursor:pointer;
+font-size:22px;
+background:#38bdf8;
+color:white;
+transition:.35s;
+
+}
+
+.search-box button:hover{
+
+transform:scale(1.08);
+background:#0284c7;
+
+}
+
+/* ===============================
+Loader
+================================== */
+
+.loader{
+
+text-align:center;
+margin:25px;
+
+}
+
+.spinner{
+
+width:70px;
+height:70px;
+margin:auto;
+border:7px solid rgba(255,255,255,.2);
+border-top:7px solid white;
+border-radius:50%;
+animation:spin 1s linear infinite;
+
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+/* ===============================
+Error
+================================== */
+
+.error{
+
+background:#ef4444;
+padding:15px;
+border-radius:12px;
+text-align:center;
+margin-bottom:20px;
+font-size:17px;
+
+}
+
+/* ===============================
+Weather Card
+================================== */
+
+.weather-card{
+
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+padding:35px;
+border-radius:28px;
+box-shadow:0 20px 45px rgba(0,0,0,.25);
+animation:fadeUp .8s;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(35px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.top{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+
+}
+
+.top img{
+
+width:120px;
+
+}
+
+.top h2{
+
+font-size:2rem;
+
+}
+
+.top p{
+
+margin-top:8px;
+color:#e2e8f0;
+
+}
+
+/* ===============================
+Temperature
+================================== */
+
+.temperature{
+
+text-align:center;
+margin:30px 0;
+
+}
+
+.temperature h1{
+
+font-size:5.8rem;
+font-weight:700;
+
+}
+
+.temperature p{
+
+font-size:1.2rem;
+color:#ddd;
+
+}
+
+/* ===============================
+Grid
+================================== */
+
+.weather-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+text-align:center;
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+background:rgba(255,255,255,.15);
+
+}
+
+.card i{
+
+font-size:28px;
+margin-bottom:12px;
+color:#38bdf8;
+
+}
+
+.card h3{
+
+margin-bottom:10px;
+font-size:18px;
+
+}
+
+.card p{
+
+font-size:18px;
+font-weight:600;
+
+}
+
+/* ===============================
+Recent Search
+================================== */
+
+.recent{
+
+margin-top:35px;
+
+}
+
+.recent h3{
+
+margin-bottom:15px;
+
+}
+
+#recentCities{
+
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+
+}
+
+.city-btn{
+
+padding:10px 18px;
+border:none;
+border-radius:30px;
+background:rgba(255,255,255,.15);
+color:white;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.city-btn:hover{
+
+background:#38bdf8;
+
+}
+
+/* ===============================
+Responsive
+================================== */
+
+@media(max-width:768px){
+
+header{
+
+flex-direction:column;
+gap:20px;
+
+}
+
+.date-time{
+
+align-items:center;
+
+}
+
+.search-box{
+
+flex-direction:column;
+
+}
+
+.search-box input{
+
+width:100%;
+
+}
+
+.search-box button{
+
+width:100%;
+
+}
+
+.temperature h1{
+
+font-size:4rem;
+
+}
+
+.top{
+
+justify-content:center;
+text-align:center;
+
+}
+
+}
